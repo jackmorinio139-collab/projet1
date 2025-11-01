@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kuza Sushi Maroc</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    /* Custom styles for red glow hover and modal */
+    .card-hover {
+      transition: transform .28s ease, box-shadow .28s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 10px 30px rgba(220,20,60,0.22), 0 4px 10px rgba(0,0,0,0.45);
+    }
+
+    /* Red glow focus for buttons */
+    .btn-red {
+      background: #9b1c1c; /* deep red */
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .btn-red:hover {
+      background: #b71c1c;
+    }
+
+    /* Modal styles */
+    .modal-backdrop {
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(2px);
+    }
+    .modal-card {
+      border: 2px solid #2b0202;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+
+    /* Small responsive tweaks */
+    @media (max-width: 768px) {
+      .hero-title { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-black text-gray-200 font-sans">
+
+  <!-- Header -->
+  <header class="p-6 bg-gradient-to-r from-red-800 to-black text-white flex flex-col md:flex-row justify-between items-center shadow-lg">
+    <div class="flex items-center space-x-4">
+      <div class="w-12 h-12 rounded-full bg-red-600 flex items-center justify-center text-xl font-bold">🍣</div>
+      <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">Kuza Sushi Maroc</h1>
+    </div>
+    <nav class="mt-4 md:mt-0">
+      <a href="#menu" class="mx-3 hover:underline">Menu</a>
+      <a href="#about" class="mx-3 hover:underline">À propos</a>
+      <a href="#reservation" class="mx-3 hover:underline">Réservation</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative text-center py-20 bg-cover bg-center" style="background-image:url('https://images.pexels.com/photos/2098085/pexels-photo-2098085.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260');">
+    <div class="absolute inset-0 bg-black bg-opacity-65"></div>
+    <div class="relative z-10 max-w-4xl mx-auto px-6">
+      <div class="inline-block p-8 rounded-2xl bg-red-700 bg-opacity-85 modal-card">
+        <h2 class="hero-title text-4xl md:text-5xl font-bold text-white mb-3">L’art du Sushi, la Passion du Japon</h2>
+        <p class="text-gray-100 text-lg md:text-xl mb-6">Harmonie des saveurs japonaises servie avec l’hospitalité marocaine.</p>
+        <a href="#reservation" class="inline-block btn-red text-white px-6 py-3 rounded-lg font-semibold border border-white">Réserver une table</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section id="menu" class="p-12 bg-gradient-to-b from-black to-red-900">
+    <h3 class="text-4xl font-bold text-center mb-10 text-red-400">Nos Plats Signatures</h3>
+
+    <div class="grid gap-8 md:grid-cols-3">
+      <!-- Each card: image with fallback, title, desc, price -->
+      <article class="bg-black border border-red-700 rounded-lg overflow-hidden card-hover">
+        <img
+          src="https://images.pexels.com/photos/45202/salmon-sashimi-raw-food-45202.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=450&w=800"
+          alt="Sushi Moriawase"
+          class="w-full h-48 object-cover"
+          onerror="this.onerror=null;this.src='https://images.pexels.com/photos/357743/pexels-photo-357743.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=450&w=800';">
+        <div class="p-6 text-center">
+          <h4 class="text-2xl font-semibold mb-2 text-red-300">Sushi Moriawase</h4>
+          <p class="text-gray-300 mb-3">Assortiment frais & raffiné, wasabi maison et sauce spéciale Kuza.</p>
+          <p class="text-red-500 font-bold">120 MAD</p>
+        </div>
+      </article>
+
+      <article class="bg-black border border-red-700 rounded-lg overflow-hidden card-hover">
+        <img
+          src="https://images.pexels.com/photos/46239/salmon-dish-food-restaurant-46239.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=450&w=800"
+          alt="Sashimi Deluxe"
+          class="w-full h-48 object-cover"
+          onerror="this.onerror=null;this.src='https://images.pexels.com/photos/357743/pexels-photo-357743.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=450&w=800';">
+        <div class="p-6 text-center">
+          <h4 class="text-2xl font-semibold mb-2 text-red-300">Sashimi Deluxe</h4>
+          <p class="text-gray-300 mb-3">Tranches fines de poissons premium, gingembre mariné & shoyu réduit.</p>
+          <p class="text-red-500 font-bold">150 MAD</p>
+        </div>
+      </article>
+
+      <article class="bg-black border border-red-700 rounded-lg overflow-hidden card-hover">
+        <img
+          src="https://images.pexels.com/photos/1619563/pexels-photo-1619563.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=450&w=800"
+          alt="Tempura Udon"
+          class="w-full h-48 object-cover"
+          onerror="this.onerror=null;this.src='https://images.pexels.com/photos/357743/pexels-photo-357743.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=450&w=800';">
+        <div class="p-6 text-center">
+          <h4 class="text-2xl font-semibold mb-2 text-red-300">Tempura Udon</h4>
+          <p class="text-gray-300 mb-3">Nouilles épaisses, bouillon léger et tempura croustillante.</p>
+          <p class="text-red-500 font-bold">90 MAD</p>
+        </div>
+      </article>
+
+      <article class="bg-black border border-red-700 rounded-lg overflow-hidden card-hover">
+        <img
+          src="https://images.pexels.com/photos/357756/pexels-photo-357756.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=450&w=800"
+          alt="Dragon Roll"
+          class="w-full h-48 object-cover"
+          onerror="this.onerror=null;this.src='https://images.pexels.com/photos/357743/pexels-photo-357743.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=450&w=800';">
+        <div class="p-6 text-center">
+          <h4 class="text-2xl font-semibold mb-2 text-red-300">Dragon Roll</h4>
+          <p class="text-gray-300 mb-3">Avocat, crevette tempura, mayo épicée et finition caramélisée.</p>
+          <p class="text-red-500 font-bold">130 MAD</p>
+        </div>
+      </article>
+
+      <article class="bg-black border border-red-700 rounded-lg overflow-hidden card-hover">
+        <img
+          src="https://images.pexels.com/photos/2098085/pexels-photo-2098085.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=450&w=800"
+          alt="Ramen Kuza"
+          class="w-full h-48 object-cover"
+          onerror="this.onerror=null;this.src='https://images.pexels.com/photos/357743/pexels-photo-357743.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=450&w=800';">
+        <div class="p-6 text-center">
+          <h4 class="text-2xl font-semibold mb-2 text-red-300">Ramen Kuza</h4>
+          <p class="text-gray-300 mb-3">Bouillon riche, œuf mariné, légumes frais et porc fondant.</p>
+          <p class="text-red-500 font-bold">110 MAD</p>
+        </div>
+      </article>
+
+      <article class="bg-black border border-red-700 rounded-lg overflow-hidden card-hover">
+        <img
+          src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=450&w=800"
+          alt="Tatakis de Thon Rouge"
+          class="w-full h-48 object-cover"
+          onerror="this.onerror=null;this.src='https://images.pexels.com/photos/357743/pexels-photo-357743.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=450&w=800';">
+        <div class="p-6 text-center">
+          <h4 class="text-2xl font-semibold mb-2 text-red-300">Tatakis de Thon Rouge</h4>
+          <p class="text-gray-300 mb-3">Saisie rapide, ponzu frais et graines de sésame torréfié.</p>
+          <p class="text-red-500 font-bold">160 MAD</p>
+        </div>
+      </article>
+
+      <article class="bg-black border border-red-700 rounded-lg overflow-hidden card-hover">
+        <img
+          src="https://images.pexels.com/photos/302680/pexels-photo-302680.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=450&w=800"
+          alt="Yakitori Fusion"
+          class="w-full h-48 object-cover"
+          onerror="this.onerror=null;this.src='https://images.pexels.com/photos/357743/pexels-photo-357743.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=450&w=800';">
+        <div class="p-6 text-center">
+          <h4 class="text-2xl font-semibold mb-2 text-red-300">Yakitori Fusion</h4>
+          <p class="text-gray-300 mb-3">Brochettes caramélisées sauce soja-miel, touche d'épices.</p>
+          <p class="text-red-500 font-bold">80 MAD</p>
+        </div>
+      </article>
+
+      <article class="bg-black border border-red-700 rounded-lg overflow-hidden card-hover">
+        <img
+          src="https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=450&w=800"
+          alt="Cheesecake au Matcha"
+          class="w-full h-48 object-cover"
+          onerror="this.onerror=null;this.src='https://images.pexels.com/photos/357743/pexels-photo-357743.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=450&w=800';">
+        <div class="p-6 text-center">
+          <h4 class="text-2xl font-semibold mb-2 text-red-300">Cheesecake au Matcha</h4>
+          <p class="text-gray-300 mb-3">Dessert onctueux au thé vert, finition légère au yuzu.</p>
+          <p class="text-red-500 font-bold">60 MAD</p>
+        </div>
+      </article>
+
+      <article class="bg-black border border-red-700 rounded-lg overflow-hidden card-hover">
+        <img
+          src="https://images.pexels.com/photos/302651/pexels-photo-302651.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=450&w=800"
+          alt="Mochi Ice Cream"
+          class="w-full h-48 object-cover"
+          onerror="this.onerror=null;this.src='https://images.pexels.com/photos/357743/pexels-photo-357743.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=450&w=800';">
+        <div class="p-6 text-center">
+          <h4 class="text-2xl font-semibold mb-2 text-red-300">Mochi Ice Cream</h4>
+          <p class="text-gray-300 mb-3">Mochis glacés (matcha / sésame noir) — bouchées légères et savoureuses.</p>
+          <p class="text-red-500 font-bold">45 MAD</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="p-12 bg-black border-t border-red-800">
+    <h3 class="text-4xl font-bold text-center mb-6 text-red-400">À propos de Kuza Sushi</h3>
+    <p class="max-w-3xl mx-auto text-center text-gray-300 text-lg leading-relaxed">
+      Kuza Sushi Maroc réunit la précision japonaise et le raffinement marocain. Nos chefs, formés au Japon, créent des plats modernes et élégants pour une expérience gastronomique inoubliable.
+    </p>
+  </section>
+
+  <!-- Reservation -->
+  <section id="reservation" class="p-12 text-center bg-gradient-to-b from-red-900 to-black">
+    <h3 class="text-4xl font-bold mb-6 text-red-400">Réservez votre table</h3>
+
+    <form id="reservationForm" class="max-w-lg mx-auto space-y-4 bg-black/40 p-6 rounded-lg border border-red-700">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <input type="text" id="name" name="name" placeholder="Votre nom" required class="w-full border border-red-600 bg-black text-white p-3 rounded" />
+        <input type="tel" id="phone" name="phone" placeholder="Téléphone" required class="w-full border border-red-600 bg-black text-white p-3 rounded" />
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <input type="datetime-local" id="datetime" name="datetime" required class="w-full border border-red-600 bg-black text-white p-3 rounded" />
+        <input type="number" id="guests" name="guests" min="1" placeholder="Nombre de personnes" required class="w-full border border-red-600 bg-black text-white p-3 rounded" />
+      </div>
+
+      <textarea id="message" name="message" rows="4" placeholder="Message spécial (allergies, occasion, demandes...)" class="w-full border border-red-600 bg-black text-white p-3 rounded"></textarea>
+
+      <button id="submitBtn" type="submit" class="w-full btn-red text-white py-3 rounded font-semibold">Réserver maintenant</button>
+    </form>
+  </section>
+
+  <!-- Modal (hidden by default) -->
+  <div id="confirmModal" class="fixed inset-0 hidden items-center justify-center modal-backdrop z-50">
+    <div class="bg-gradient-to-r from-red-800 to-black text-white p-6 rounded-xl modal-card max-w-md w-full">
+      <div class="flex items-start space-x-4">
+        <div class="text-3xl">✅</div>
+        <div>
+          <h4 class="text-xl font-bold mb-1">Votre demande de réservation a été préparée !</h4>
+          <p class="text-gray-200">Merci de choisir Kuza Sushi Maroc. Cliquez sur <span class="font-semibold">OK</span> pour ouvrir votre application mail et envoyer la réservation.</p>
+        </div>
+      </div>
+
+      <div class="mt-6 text-right">
+        <button id="modalOk" class="px-5 py-2 bg-black border border-red-500 rounded font-semibold hover:bg-gray-900">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="p-6 bg-black border-t border-red-800 text-center">
+    <p class="text-gray-400">&copy; 2025 Kuza Sushi Maroc. Tous droits réservés.</p>
+  </footer>
+
+  <!-- Script: modal + mailto creation -->
+  <script>
+    (function() {
+      const form = document.getElementById('reservationForm');
+      const modal = document.getElementById('confirmModal');
+      const modalOk = document.getElementById('modalOk');
+
+      // Mailto destination
+      const emailTo = 'jackmorinio139@gmail.com';
+      const subject = 'Réservation Kuza Sushi';
+
+      // Show modal on form submit
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // Simple validation (HTML5 handles required, but we ensure fields)
+        const name = document.getElementById('name').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const datetime = document.getElementById('datetime').value.trim();
+        const guests = document.getElementById('guests').value.trim();
+        const message = document.getElementById('message').value.trim();
+
+        if (!name || !phone || !datetime || !guests) {
+          alert('Veuillez remplir tous les champs obligatoires.');
+          return;
+        }
+
+        // Store details to use after user clicks OK
+        form._reservationData = { name, phone, datetime, guests, message };
+
+        // Show custom modal (requires user to click OK)
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+
+      // When user clicks OK: hide modal and open mail client with pre-filled email
+      modalOk.addEventListener('click', function() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+
+        const d = form._reservationData || {};
+        const bodyLines = [
+          'Nom : ' + (d.name || ''),
+          'Téléphone : ' + (d.phone || ''),
+          'Date et heure : ' + (d.datetime || ''),
+          'Nombre de personnes : ' + (d.guests || ''),
+          'Message : ' + (d.message || '')
+        ];
+
+        const mailtoLink = 'mailto:' + encodeURIComponent(emailTo)
+                         + '?subject=' + encodeURIComponent(subject)
+                         + '&body=' + encodeURIComponent(bodyLines.join('\\n'));
+
+        // Open user's mail app / client. Use location.href to work widely.
+        window.location.href = mailtoLink;
+      });
+
+      // Close modal if user clicks outside card (optional) — keep require click? We'll ignore to enforce explicit OK only.
+      // (No outside-click close to require OK as requested.)
+
+      // Accessibility: close on Escape key? We won't close automatically to enforce click.
+      // Add small improvement: trap Tab inside modal when open (lightweight)
+      document.addEventListener('keydown', function(evt) {
+        if (modal.classList.contains('flex') && evt.key === 'Escape') {
+          // Do nothing — keep modal modal to require click
+          evt.preventDefault();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
